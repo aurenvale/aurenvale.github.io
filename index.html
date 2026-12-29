@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Aurenvale wiki</title>
+<meta name="claude:search" content="A wiki for Aurenvale, a fantasy continent for Minecraft. Look up every weapon, armour set, recipe, enchantment, boss, attack, creature, drop chance and town. Pages link to each other, with item icons, creature portraits, a clickable painted map and a texture pack download. Game guide, item database, bestiary, drop table.">
+<meta name="description" content="Every item, recipe, boss, creature and place in Aurenvale.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7f7,#111d1b);--card:light-dark(#ffffff,#1a2b28);--ink:light-dark(#1c2a27,#e9efec);--soft:light-dark(#5a6a66,#a3b5b0);--line:light-dark(#ecd9da,#2c423d);--link:light-dark(#0b6a5c,#7fd8c4);--deep:#12403a;--deep2:#0d312c;--lamp:#ffc93c;--slot:light-dark(#8b8b8b,#59605e);--hi:light-dark(#ffffff,#7d8583);--lo:light-dark(#555555,#2b302f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Pixelify Sans",Figtree,system-ui,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;font-variant-ligatures:none}
+h1{font-size:clamp(32px,5vw,46px);margin:0}h2{font-size:26px;margin:36px 0 12px}h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+small{font-size:14px;color:var(--soft)}ul,ol{padding-left:22px;margin:0 0 14px;max-width:72ch}li{margin:5px 0}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;gap:14px;align-items:center;padding:8px clamp(12px,2.5vw,28px)}
+.brand{color:#fff;text-decoration:none;font-size:24px;white-space:nowrap}
+#menu{display:none;height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--deep2);color:#fff;font:600 16px Figtree,sans-serif}
+.find{position:relative;flex:1;max-width:520px;margin-left:auto}
+input[type=search]{width:100%;height:44px;border:2px solid transparent;border-radius:6px;padding:0 14px;font:16px Figtree,sans-serif;background:var(--card);color:var(--ink)}
+#hits{position:absolute;inset:50px 0 auto;background:var(--card);color:var(--ink);border-radius:6px;box-shadow:0 12px 32px #0006;max-height:70vh;overflow:auto}
+#hits a{display:flex;gap:10px;align-items:center;padding:8px 12px;color:var(--ink);text-decoration:none;min-height:48px}#hits a:hover,#hits a.on{background:light-dark(#ffeec0,#28443e)}#hits p{padding:12px;margin:0}
+#hits span{display:grid;line-height:1.25}#hits img{width:32px;height:32px;object-fit:contain}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav{padding:22px 10px 40px 20px;border-right:1px solid var(--line)}
+nav div{position:sticky;top:80px;max-height:calc(100vh - 90px);overflow:auto;scrollbar-width:thin}nav b{display:block;margin:12px 10px 2px;font-size:14px;color:var(--soft)}nav b:first-child{margin-top:0}
+nav a{display:block;padding:2px 10px;border-radius:5px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--line)}nav a.on{background:var(--deep);color:#fff}
+main{padding:26px clamp(16px,3vw,40px) 60px;min-height:80vh}main:focus{outline:0}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:10px}.quote{font-style:italic;color:var(--soft);font-size:18px;margin:8px 0 0}
+.top{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.page::after{content:"";display:block;clear:both}
+.box{float:right;width:300px;margin:0 0 20px 28px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.box .pic{background:radial-gradient(circle at 50% 40%,#2c7466,var(--deep));display:grid;place-items:center;padding:14px}
+.box .pic.wide{padding:0}.box .pic img{max-width:100%;max-height:280px;display:block}.box .pic.wide img{width:100%}
+.box dl{margin:0;padding:6px 16px 12px}.box dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.box dl div:first-child{border:0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.ic{--s:32px;display:inline-block;width:var(--s);height:var(--s);flex:none;background-image:url(img/icons.png);background-size:calc(var(--cols)*var(--s)) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);image-rendering:pixelated;vertical-align:middle}
+.ic.m{--s:48px}.ic.l{--s:128px}.px{image-rendering:pixelated}
+.it{display:inline-flex;gap:8px;align-items:center;vertical-align:middle}.it .ic{--s:24px}
+.slot{display:grid;place-items:center;position:relative;width:48px;height:48px;background:var(--slot);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}.slot:hover{filter:brightness(1.15)}
+.slot em{position:absolute;right:2px;bottom:-1px;font:600 18px "Pixelify Sans",sans-serif;color:#fff;text-shadow:2px 2px #333}
+.craft{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;max-width:620px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,48px)}.arr{width:30px;height:20px;background:var(--slot);clip-path:polygon(0 35%,55% 35%,55% 0,100% 50%,55% 100%,55% 65%,0 65%)}.out .slot{width:60px;height:60px}.out .ic{--s:40px}
+.need{list-style:none;padding:0;margin:0;flex:1 1 180px}.need li{margin:2px 0}.craft>p{margin:0;font-size:14px;color:var(--soft);flex-basis:100%}
+.scroll{overflow-x:auto;margin:0 0 16px}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;padding:8px 12px 8px 0;border-bottom:2px solid var(--line);white-space:nowrap}td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.page .box~* .scroll,.page .box~.scroll{clear:none}
+.drops td:nth-child(2),.drops td:nth-child(3){white-space:nowrap}.bar{display:block;width:90px;height:6px;margin:4px 0;background:var(--line);border-radius:2px}.bar i{display:block;height:6px;background:light-dark(#e0a200,#ffc93c);border-radius:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:0 0 14px}
+.card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink);text-decoration:none;line-height:1.3}.card:hover{border-color:var(--link)}.card small{display:block;margin-top:2px}
+.card img{width:64px;height:64px;object-fit:contain;flex:none}.card.photo{display:block;padding:0;overflow:hidden}.card.photo img{width:100%;height:110px;object-fit:cover;display:block}.card.photo>span{display:block;padding:10px 12px}
+.cards.mini{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.cards.mini .card{padding:6px 10px}
+.filter{display:block;max-width:420px;font-size:14px;color:var(--soft);margin:0 0 8px}.filter input{border-color:var(--line);margin-top:4px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:4px 18px}.recipes h3{margin:12px 0 6px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}figure{margin:0 0 14px}figure img{max-width:100%;border-radius:6px;display:block}figcaption{font-size:14px;color:var(--soft);margin-top:6px}figure .mob{max-width:180px}figure .px{background:var(--deep);max-width:min(100%,360px);padding:12px}
+.map{position:relative;max-width:900px;margin:0 0 14px}.map>img{width:100%;display:block;border-radius:6px}.pin{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%}.pin.boss{width:36px;height:36px;margin:-18px;z-index:2}.pin span{display:none;position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);background:var(--deep2);color:#fff;font-size:14px;padding:3px 9px;border-radius:4px;white-space:nowrap;z-index:9}.pin:hover,.pin:focus-visible{outline:3px solid var(--lamp);z-index:8}.pin:hover span,.pin:focus-visible span{display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--lamp);color:#231a00;font-weight:700;border-radius:6px;text-decoration:none}.btn:hover{background:#ffd768}.dl{margin:18px 0}.say{margin-left:10px;font-size:15px;color:var(--soft)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 16px;margin-bottom:14px}summary{padding:12px 0;cursor:pointer;font-weight:600}.note{font-size:15px;color:var(--soft)}
+.hero{margin:-26px calc(clamp(16px,3vw,40px)*-1) 26px;position:relative;min-height:min(58vh,480px);display:flex;align-items:flex-end;background:var(--deep) url(img/lanthorn.webp) center/cover}
+.hero div{background:var(--deep);color:#fff;padding:22px clamp(16px,3vw,40px) 6px;max-width:600px;border-top-right-radius:10px}.hero p{font-size:18px;color:#dcebe7}
+footer{background:var(--deep2);color:#c9dcd7;padding:26px clamp(16px,4vw,40px);font-size:14px}footer p{max-width:90ch;margin:0 0 6px}footer a{color:#fff}
+@media(max-width:900px){#menu{display:block}.shell{display:block}nav{display:none;border:0;border-bottom:1px solid var(--line);padding:14px}nav.open{display:block}nav div{position:static;max-height:none;columns:2}nav b,nav a{break-inside:avoid}nav a{padding:9px 10px}.box{float:none;width:auto;margin:0 0 20px}}
+@media(max-width:600px){header{gap:8px;padding:8px 12px}.brand{font-size:19px}#menu{padding:0 10px}h2{font-size:23px}.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.card img{width:48px;height:48px}table{font-size:14px}.bar{display:none}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.hero{min-height:400px}.pin{width:18px;height:18px;margin:-9px}.pin.boss{width:24px;height:24px;margin:-12px}.map{margin-inline:-8px}}
+</style></head><body>
+<header><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="#home">Aurenvale wiki</a>
+<div class="find"><input type="search" id="q" placeholder="Search" aria-label="Search the wiki" autocomplete="off"><div id="hits" hidden></div></div></header>
+<div class="shell"><nav id="nav" aria-label="Sections"><div></div></nav><main id="main" tabindex="-1"></main></div>
+<footer><p>Coordinates are for the original Aurenvale world. On a server the continent may lie somewhere else.</p><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>
+<script src="data.js"></script>
+<script>
+{
+const W=window.WIKI,$=s=>document.querySelector(s),main=$('#main'),q=$('#q'),hits=$('#hits');
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.documentElement.style.setProperty('--cols',SHEET.cols);
+const NAV=[['Start here',['home','getting-started','map','guides','texture-pack']],['Items',['weapons','armour','materials','food-and-tools','trophies-and-keys','ordinary-items']],['Crafting and magic',['recipes','enchantments','powers']],['Fighting',['bosses','attacks','creatures','drop-rates']],['World',['places','lost-lamps']]];
+W.home={t:'Aurenvale wiki',k:'home',b:1};
+const name=i=>i==='home'?'Home':W[i].t;
+$('#nav div').innerHTML=NAV.map(([h,l])=>`<b>${h}</b>`+l.map(i=>`<a href="#${i}">${name(i)}</a>`).join('')).join('');
+const icon=(n,c='')=>`<i class="ic ${c}" data-i="${n}"></i>`;
+const paint=el=>{for(const i of el.querySelectorAll('.ic')){const n=+i.dataset.i;i.style.setProperty('--x',n%SHEET.cols);i.style.setProperty('--y',Math.floor(n/SHEET.cols))}};
+const pic=(p,c)=>p.pic?`<img class="${p.pic[1]}" src="img/${p.pic[0]}" alt="${c?esc(p.t):''}">`:p.i!=null?icon(p.i,c?'l':''):'';
+const card=(i,s)=>`<a class="card${W[i].pic&&W[i].pic[1]==='wide'?' photo':''}" href="#${i}">${W[i].pic?`<img loading="lazy" class="${W[i].pic[1]}" src="img/${W[i].pic[0]}" alt="">`:W[i].i!=null?icon(W[i].i,'m'):''}<span><b>${esc(W[i].t)}</b><small>${esc(s||W[i].sub||'')}</small></span></a>`;
+const of=k=>Object.keys(W).filter(i=>W[i].k===k);
+const home=()=>`<div class="hero"><div><h1>Aurenvale wiki</h1><p>Every item, recipe, boss, creature and town of the continent, with the real chances and numbers.</p></div></div>
+<div class="cards">${[['getting-started','Your first hour'],['recipes','All crafting recipes'],['bosses','Attacks, health and drops'],['map','Click a town or a boss']].map(x=>card(...x)).join('')}</div>
+<h2>Texture pack</h2><p>It gives every weapon, armour and creature its own look. You do not need it to play.</p>${W['texture-pack'].body.match(/<p class="dl">.*?<\/p>/)[0]}
+<h2>Bosses</h2><div class="cards">${of('boss').map(i=>card(i)).join('')}</div>
+<h2>The best weapons</h2><div class="cards">${['the-last-light','the-first-dark','the-eighth-answer','first-dawn','dusk-reaver','sunforge-blade','the-thirty-first-lamp','eclipse'].map(i=>card(i)).join('')}</div>
+<h2>Countries</h2><div class="cards">${of('country').map(i=>card(i,W[i].d.split('. ')[0].replace(/\.$/,'')+'.')).join('')}</div>`;
+let first=true;
+const show=()=>{
+  let id=decodeURIComponent(location.hash.slice(1))||'home';const p=W[id];
+  $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false);hits.hidden=true;
+  if(!p){main.innerHTML=`<h1>No such page</h1><p>Try the search box, or go to the <a href="#home">home page</a>.</p>`}
+  else if(id==='home')main.innerHTML=home();
+  else{
+    const info=(p.info||[]).filter(r=>r[1]);const im=pic(p,1);
+    main.innerHTML=`<div class="crumb"><a href="#home">Home</a>${p.cr?` / <a href="#${p.cr[0]}">${p.cr[1]}</a>`:''}</div><div class="top"><div><h1>${esc(p.t)}</h1>${p.q?`<p class="quote">“${esc(p.q)}”</p>`:p.sub?`<small>${esc(p.sub)}</small>`:''}</div></div>
+<div class="page">${info.length?`<aside class="box">${im?`<div class="pic ${p.pic?p.pic[1]:''}">${im}</div>`:''}<dl>${info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></aside>`:''}${p.body}</div>`;
+  }
+  paint(main);document.title=(id==='home'||!p?'':p.t+' – ')+'Aurenvale wiki';
+  const up=p&&p.cr?p.cr[0]:id;for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.hash==='#'+id||a.hash==='#'+up);
+  if(!first){scrollTo(0,0);main.focus({preventScroll:true})}first=false;
+};
+addEventListener('hashchange',show);
+// filter boxes on the list pages
+main.addEventListener('input',e=>{if(e.target.id!=='filter')return;const v=e.target.value.trim().toLowerCase();
+  for(const c of main.querySelectorAll('.card,.recipes article,tbody tr'))c.hidden=!!v&&!(c.dataset.q||c.textContent.toLowerCase()).includes(v);
+  for(const h of main.querySelectorAll('.page>h2')){let n=h.nextElementSibling,any=false;while(n&&n.tagName!=='H2'){if(n.querySelector('.card:not([hidden]),article:not([hidden])'))any=true;n=n.nextElementSibling}h.hidden=!any}});
+// search
+const all=Object.keys(W).filter(i=>i!=='home').map(i=>({i,t:W[i].t.toLowerCase(),d:((W[i].d||'')+' '+(W[i].sub||'')).toLowerCase(),w:W[i].k==='plain'?1:W[i].k==='boss'?-.5:0}));let on=0;
+const look=()=>{const v=q.value.trim().toLowerCase();if(!v){hits.hidden=true;return}
+  const r=all.map(x=>({i:x.i,s:(x.t===v?0:x.t.startsWith(v)?1:x.t.includes(' '+v)?2:x.t.includes(v)?3:v.length>2&&x.d.includes(v)?5:99)+x.w})).filter(x=>x.s<50).sort((a,b)=>a.s-b.s).slice(0,12);on=0;
+  hits.innerHTML=r.length?r.map((x,n)=>`<a href="#${x.i}" class="${n?'':'on'}">${pic(W[x.i])}<span><b>${esc(W[x.i].t)}</b><small>${esc(W[x.i].sub||'')}</small></span></a>`).join(''):'<p>Nothing found.</p>';paint(hits);hits.hidden=false};
+q.addEventListener('input',look);q.addEventListener('focus',look);
+q.addEventListener('keydown',e=>{const l=[...hits.querySelectorAll('a')];if(e.key==='Escape'){hits.hidden=true;return}if(!l.length||hits.hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();l[on].classList.remove('on');on=(on+(e.key==='ArrowDown'?1:-1)+l.length)%l.length;l[on].classList.add('on');l[on].scrollIntoView({block:'nearest'})}
+  if(e.key==='Enter'){e.preventDefault();location.hash=l[on].hash;q.value='';q.blur();hits.hidden=true}});
+document.addEventListener('click',e=>{const h=e.target.closest('#hits a');if(h)q.value='';if(h||!e.target.closest('.find'))hits.hidden=true;
+  const m=e.target.closest('#menu');if(m){const o=$('#nav').classList.toggle('open');m.setAttribute('aria-expanded',o)}
+  const d=e.target.closest('[data-pack]');if(d&&window.claude?.use){e.preventDefault();save(d)}});
+// on claude.ai a page may not start a download itself, so it asks the viewer to
+async function save(a){const say=a.parentElement.querySelector('.say');
+  try{const dl=await claude.use('downloads');if(!dl)throw 0;say.textContent='Getting the pack…';const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;await dl.save({filename:'aurenvale-textures.zip',data:await r.blob()});say.textContent='Saved.'}
+  catch{say.textContent='This preview cannot save files. The download works on the public website.'}}
+show();
+}
+</script></body></html>
