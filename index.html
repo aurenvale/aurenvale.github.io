@@ -75,7 +75,7 @@ footer{background:var(--deep2);color:#c9dcd7;padding:26px clamp(16px,4vw,40px);f
 const W=window.WIKI,$=s=>document.querySelector(s),main=$('#main'),q=$('#q'),hits=$('#hits');
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 document.documentElement.style.setProperty('--cols',SHEET.cols);
-const NAV=[['Start here',['home','getting-started','map','guides','texture-pack']],['Items',['weapons','armour','materials','food-and-tools','trophies-and-keys','ordinary-items']],['Crafting and magic',['recipes','enchantments','powers']],['Fighting',['bosses','attacks','creatures','drop-rates']],['World',['places','lost-lamps']]];
+const NAV=[['Start here',['home','getting-started','map','guides','texture-pack']],['Items',['weapons','armour','materials','food-and-tools','trophies-and-keys','ordinary-items']],['Crafting and magic',['recipes','enchantments','powers']],['Fighting',['bosses','attacks','creatures','drop-rates']],['World',['places','old-tales','lost-lamps']]];
 W.home={t:'Aurenvale wiki',k:'home',b:1};
 const name=i=>i==='home'?'Home':W[i].t;
 $('#nav div').innerHTML=NAV.map(([h,l])=>`<b>${h}</b>`+l.map(i=>`<a href="#${i}">${name(i)}</a>`).join('')).join('');
