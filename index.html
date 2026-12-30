@@ -38,7 +38,7 @@ main{padding:26px clamp(16px,3vw,40px) 60px;min-height:80vh}main:focus{outline:0
 .box .pic{background:radial-gradient(circle at 50% 40%,#2c7466,var(--deep));display:grid;place-items:center;padding:14px}
 .box .pic.wide{padding:0}.box .pic img{max-width:100%;max-height:280px;display:block}.box .pic.wide img{width:100%}
 .box dl{margin:0;padding:6px 16px 12px}.box dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.box dl div:first-child{border:0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
-.ic{--s:32px;display:inline-block;width:var(--s);height:var(--s);flex:none;background-image:url(img/icons.png);background-size:calc(var(--cols)*var(--s)) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);image-rendering:pixelated;vertical-align:middle}
+.ic{--s:32px;display:inline-block;width:var(--s);height:var(--s);flex:none;background-image:url(img/icons.png?v=c064fdad91);background-size:calc(var(--cols)*var(--s)) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);image-rendering:pixelated;vertical-align:middle}
 .ic.m{--s:48px}.ic.l{--s:128px}.px{image-rendering:pixelated}
 .it{display:inline-flex;gap:8px;align-items:center;vertical-align:middle}.it .ic{--s:24px}
 .slot{display:grid;place-items:center;position:relative;width:48px;height:48px;background:var(--slot);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}.slot:hover{filter:brightness(1.15)}
@@ -69,7 +69,8 @@ footer{background:var(--deep2);color:#c9dcd7;padding:26px clamp(16px,4vw,40px);f
 <div class="find"><input type="search" id="q" placeholder="Search" aria-label="Search the wiki" autocomplete="off"><div id="hits" hidden></div></div></header>
 <div class="shell"><nav id="nav" aria-label="Sections"><div></div></nav><main id="main" tabindex="-1"></main></div>
 <footer><p>Coordinates are for Aurenvale on the server.</p><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>
-<script src="data.js"></script>
+<script>window.VER="c064fdad91"</script>
+<script src="data.js?v=c064fdad91"></script>
 <script>
 {
 const W=window.WIKI,$=s=>document.querySelector(s),main=$('#main'),q=$('#q'),hits=$('#hits');
@@ -81,8 +82,8 @@ const name=i=>i==='home'?'Home':W[i].t;
 $('#nav div').innerHTML=NAV.map(([h,l])=>`<b>${h}</b>`+l.map(i=>`<a href="#${i}">${name(i)}</a>`).join('')).join('');
 const icon=(n,c='')=>`<i class="ic ${c}" data-i="${n}"></i>`;
 const paint=el=>{for(const i of el.querySelectorAll('.ic')){const n=+i.dataset.i;i.style.setProperty('--x',n%SHEET.cols);i.style.setProperty('--y',Math.floor(n/SHEET.cols))}};
-const pic=(p,c)=>p.pic?`<img class="${p.pic[1]}" src="img/${p.pic[0]}" alt="${c?esc(p.t):''}">`:p.i!=null?icon(p.i,c?'l':''):'';
-const card=(i,s)=>`<a class="card${W[i].pic&&W[i].pic[1]==='wide'?' photo':''}" href="#${i}">${W[i].pic?`<img loading="lazy" class="${W[i].pic[1]}" src="img/${W[i].pic[0]}" alt="">`:W[i].i!=null?icon(W[i].i,'m'):''}<span><b>${esc(W[i].t)}</b><small>${esc(s||W[i].sub||'')}</small></span></a>`;
+const pic=(p,c)=>p.pic?`<img class="${p.pic[1]}" src="img/${p.pic[0]}?v=${VER}" alt="${c?esc(p.t):''}">`:p.i!=null?icon(p.i,c?'l':''):'';
+const card=(i,s)=>`<a class="card${W[i].pic&&W[i].pic[1]==='wide'?' photo':''}" href="#${i}">${W[i].pic?`<img loading="lazy" class="${W[i].pic[1]}" src="img/${W[i].pic[0]}?v=${VER}" alt="">`:W[i].i!=null?icon(W[i].i,'m'):''}<span><b>${esc(W[i].t)}</b><small>${esc(s||W[i].sub||'')}</small></span></a>`;
 const of=k=>Object.keys(W).filter(i=>W[i].k===k);
 const home=()=>`<div class="hero"><div><h1>Aurenvale wiki</h1><p>Every item, recipe, boss, creature and town of the continent, with the real chances and numbers.</p></div></div>
 <div class="cards">${[['getting-started','Your first hour'],['recipes','All crafting recipes'],['bosses','Attacks, health and drops'],['map','Click a town or a boss']].map(x=>card(...x)).join('')}</div>
@@ -99,7 +100,7 @@ const show=()=>{
   else{
     const info=(p.info||[]).filter(r=>r[1]);const im=pic(p,1);
     main.innerHTML=`<div class="crumb"><a href="#home">Home</a>${p.cr?` / <a href="#${p.cr[0]}">${p.cr[1]}</a>`:''}</div><div class="top"><div><h1>${esc(p.t)}</h1>${p.q?`<p class="quote">“${esc(p.q)}”</p>`:p.sub?`<small>${esc(p.sub)}</small>`:''}</div></div>
-<div class="page">${info.length?`<aside class="box">${im?`<div class="pic ${p.pic?p.pic[1]:''}">${im}</div>`:''}<dl>${info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></aside>`:''}${p.body}</div>`;
+<div class="page">${info.length?`<aside class="box">${im?`<div class="pic ${p.pic?p.pic[1]:''}">${im}</div>`:''}<dl>${info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></aside>`:''}${p.body.replace(/src="img\/([\w.-]+)"/g,`src="img/$1?v=${VER}"`)}</div>`;
   }
   paint(main);document.title=(id==='home'||!p?'':p.t+' – ')+'Aurenvale wiki';
   const tabs=[...document.querySelectorAll('#nav a')],own=tabs.some(a=>a.hash==='#'+id),cur='#'+(own||!p||!p.cr?id:p.cr[0]);for(const a of tabs){const me=a.hash===cur;a.classList.toggle('on',me);me?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
@@ -107,6 +108,9 @@ const show=()=>{
   if(!first){scrollTo(0,0);main.focus({preventScroll:true})}first=false;
 };
 addEventListener('hashchange',show);
+// a tab that was open before an update, or an old saved copy, loads the new wiki by itself
+let asked=0;const fresh=async()=>{if(Date.now()-asked<60000||!location.protocol.startsWith('http'))return;asked=Date.now();try{const r=await fetch('version.txt?t='+asked,{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.tried===v)return;sessionStorage.tried=v;await fetch('index.html',{cache:'reload'});await fetch('./',{cache:'reload'});location.reload()}catch(e){}};
+fresh();addEventListener('hashchange',fresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
 // filter boxes on the list pages
 main.addEventListener('input',e=>{if(e.target.id!=='filter')return;const v=e.target.value.trim().toLowerCase();
   for(const c of main.querySelectorAll('.card,.recipes article,tbody tr'))c.hidden=!!v&&!(c.dataset.q||c.textContent.toLowerCase()).includes(v);
